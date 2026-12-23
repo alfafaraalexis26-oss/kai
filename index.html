@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, To My Favorite Person</title>
+<meta name="claude:search" content="A Christmas letter page. Read a heartfelt holiday message on a card with falling snow and a tree. Christmas greeting card website.">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2250;--pri:#c8324a;--sh:#2b2250;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132b;--card:#241d44;--ink:#f5efff;--pri:#ff8095;--sh:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17132b;--card:#241d44;--ink:#f5efff;--pri:#ff8095;--sh:#000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.6}
+main{max-width:620px;margin:0 auto;padding:20px 16px 32px;position:relative;z-index:1}
+header{text-align:center}
+.big{font-size:3.5rem;margin:0}
+h1{font-size:1.8rem;line-height:1.25;color:var(--pri);margin:4px 0 20px}
+article{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:5px 5px 0 var(--sh)}
+article p{margin:0 0 16px}article p:last-child{margin:0;font-weight:700}
+footer{text-align:center;font-size:1.6rem;margin-top:20px}
+.snow{position:fixed;top:-20px;color:#9cc9ee;pointer-events:none;animation:fall linear infinite}
+#rose{display:block;width:100%;height:78vh;max-height:680px;touch-action:pan-y;cursor:pointer;background:#0b0710;border:2px solid var(--ink);border-radius:22px;margin-bottom:20px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+</style><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#0b0710;--ink:#fbeef5;color-scheme:dark}
+body{background:radial-gradient(90% 50% at 10% 0,#4a1238 0,transparent 70%),radial-gradient(80% 50% at 100% 60%,#1d1a55 0,transparent 70%),#0b0710;background-attachment:fixed;min-height:100vh}
+.big{font-size:2.4rem}
+h1{font:700 2.5rem/1.2 "Dancing Script",cursive;background:linear-gradient(90deg,#ff8fbd,#ffe3a3,#ff8fbd);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+#rose{border:0;background:transparent;margin-bottom:28px}
+article{background:none;border:0;box-shadow:none;padding:0;font:500 1.28rem/1.6 "Cormorant Garamond",Georgia,serif}
+article p,article p:last-child{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;margin:0 0 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.js article p{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.js article p.in{opacity:1;transform:none}
+.snow{color:#dbe9ff;opacity:.6}
+</style></head><body>
+<main>
+<header><p class="big">🎄</p><h1>Merry Christmas, To My Favorite Person!</h1></header>
+<canvas id="rose" role="img" aria-label="A rotating flower made of the words I love you in many languages"></canvas>
+<article>
+<p>I hope you have a peaceful and meaningful Christmas. I know things are a little different between us this year, but I still genuinely wish you happiness and all the good things in life. I hope you enjoy this day with your family, and sana mahanap mo yung peace and comfort na you've been needing.</p>
+<p>Thank you for all the memories and moments we've shared. I hope you continue growing, healing, and becoming a better version of yourself. Always take care of yourself, okay? Don't forget to rest and give yourself the time you need.</p>
+<p>I may not be beside you to celebrate this Christmas, but I hope you know that I'm still wishing you well. I hope God continues to guide you, strengthen you, and bless you in everything you do po.</p>
+<p>You deserve happiness, peace, and genuine love. I hope this Christmas brings warmth to your heart and reminds you that beautiful things are still waiting ahead.</p>
+<p>Merry Christmas once again, baby. Always take care of yourself.</p>
+</article>
+<footer>🎁 ❤️ ⭐</footer>
+</main>
+<script>
+for(let i=0;i<24;i++){const s=document.createElement("span");s.className="snow";s.textContent="❄";s.style.cssText=`left:${Math.random()*98}vw;font-size:${10+Math.random()*14}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;document.body.appendChild(s)}
+</script>
+<script>
+(()=>{const c=document.getElementById("rose"),x=c.getContext("2d");
+const W=["I love you","Mahal kita","Te amo","Je t’aime","Ich liebe dich","Ti amo","사랑해","愛してる","我爱你","Aloha au iā ‘oe","Eu te amo","Saranghae"];
+const sprite=(t,col)=>{const e=document.createElement("canvas"),g=e.getContext("2d");g.font="24px serif";e.width=Math.ceil(g.measureText(t).width)+4;e.height=32;g.font="24px serif";g.fillStyle=col;g.textBaseline="middle";g.fillText(t,2,16);return e};
+const make=cols=>W.flatMap(t=>cols.map(k=>sprite(t,k)));
+const pink=make(["#ff8fbd","#e8548f","#c73a72"]),green=make(["#6fe3a1","#3fae74"]);
+const pts=[],R=Math.random,add=(a,y,z,set)=>pts.push({x:a,y,z,s:set[R()*set.length|0],sx:(R()-.5)*500,sy:(R()-.5)*500,sz:(R()-.5)*500});
+for(let k=0;k<4;k++){const n=5+k,r=45+k*28,h=115-k*24;for(let i=0;i<n*170;i++){const p=i%n,u=R()<.3?.93+R()*.07:Math.sqrt(R()),v=R()*2-1,a=p/n*6.283+k*.6+v*(3.6/n)*Math.sin(3.14*(.2+.7*u));add(Math.cos(a)*r*u,h*u*u-20+Math.abs(v)*6,Math.sin(a)*r*u,pink)}}
+for(let i=0;i<500;i++){const t=R();add(Math.sin(t*3)*10+(R()-.5)*8,-25-t*200,(R()-.5)*8,green)}
+for(let i=0;i<500;i++){const d=i%2?1:-1,u=R(),v=(R()*2-1)*Math.sin(3.14*u)*24;add(d*u*95,-140+u*45,v,green)}
+for(let i=0;i<260;i++){add((R()-.5)*560,(R()-.5)*560,(R()-.5)*400,pink)}
+let start=null,drag=0,px=null,moved=0;
+c.onpointerdown=e=>{px=e.clientX;moved=0};
+c.onpointermove=e=>{if(px!==null){drag+=(e.clientX-px)/120;moved+=Math.abs(e.clientX-px);px=e.clientX}};
+c.onpointerup=()=>{if(moved<6)start=null;px=null};
+c.onpointercancel=c.onpointerleave=()=>{px=null};
+function draw(now){start??=now;const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,t=still?1:Math.min((now-start)/4500,1),m=1-Math.pow(1-t,3),an=drag+(still?0:now/3000),age=still?0:Math.max(0,(now-start)/1000-6)%14,zm=age>7&&age<13?Math.pow(Math.sin((age-7)/6*Math.PI),2):0,ca=Math.cos(an),sa=Math.sin(an),tc=Math.cos(.5),ts=Math.sin(.5),f=Math.min(w/300,h/420)*(1+zm*3.2);
+const q=pts.map(p=>{const X=p.sx+(p.x-p.sx)*m,Y=p.sy+(p.y-p.sy)*m,Z=p.sz+(p.z-p.sz)*m,rx=X*ca-Z*sa,rz=X*sa+Z*ca;return[rx,Y*tc-rz*ts,rz*tc+Y*ts,p.s]}).sort((a,b)=>b[2]-a[2]);
+x.globalCompositeOperation="lighter";for(const[X,Y,Z,s]of q){const k=600/(600+Z),sc=.3*k*f;x.globalAlpha=Math.max(.2,Math.min(.85,.55-Z/350));x.drawImage(s,w/2+X*k*f-s.width*sc/2,h*(.42+zm*.08)-Y*k*f-s.height*sc/2,s.width*sc,s.height*sc)}
+x.globalAlpha=1;x.globalCompositeOperation="source-over";x.fillStyle="#ffc2da";x.font="14px serif";x.textAlign="center";x.shadowColor="#ff4f9a";x.shadowBlur=10;x.fillText("tap to bloom again · drag to turn",w/2,h-14);x.shadowBlur=0;
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw)})();
+</script>
+<script>
+if("IntersectionObserver" in window){document.documentElement.classList.add("js");const o=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll("article p").forEach(p=>o.observe(p))}
+</script>
+</body></html>
